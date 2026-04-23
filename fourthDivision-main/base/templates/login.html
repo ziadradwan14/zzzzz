@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تسجيل الدخول</title>
+    <!-- استيراد خطوط عربية حديثة (Cairo) -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            /* خلفية بتدرج لوني داكن مريح للعين */
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            color: #fff;
+            overflow: hidden;
+        }
+
+        /* الكارت الزجاجي (Glassmorphism) */
+        .container {
+            width: 100%;
+            max-width: 420px;
+            padding: 45px 40px;
+            background: rgba(255, 255, 255, 0.05); /* شفافية خفيفة */
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            z-index: 10;
+            animation: fadeIn 1s ease-out;
+        }
+
+        @keyframes fadeIn {
+            0% { opacity: 0; transform: translateY(30px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 {
+            text-align: center;
+            font-weight: 700;
+            font-size: 32px;
+            margin-bottom: 35px;
+            color: #ffffff;
+            letter-spacing: 0.5px;
+        }
+
+        .form-group {
+            position: relative;
+            margin-bottom: 25px;
+        }
+
+        /* تنسيق الحقول */
+        input[type="text"],
+        input[type="email"],
+        input[type="password"] {
+            width: 100%;
+            padding: 15px 20px;
+            background: rgba(0, 0, 0, 0.25);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 12px;
+            font-size: 15px;
+            color: #fff;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        input[type="text"]:focus,
+        input[type="email"]:focus,
+        input[type="password"]:focus {
+            background: rgba(0, 0, 0, 0.4);
+            border-color: #00d2ff;
+            box-shadow: 0 0 12px rgba(0, 210, 255, 0.4);
+        }
+
+        input::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        /* تنسيق زر الإرسال */
+        input[type="submit"],
+        button[type="submit"] {
+            width: 100%;
+            padding: 15px;
+            margin-top: 15px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #00d2ff 0%, #3a7bd5 100%);
+            color: #fff;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            outline: none;
+        }
+
+        input[type="submit"]:hover,
+        button[type="submit"]:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0, 210, 255, 0.5);
+        }
+
+        /* الدوائر المضيئة في الخلفية للمسة جمالية */
+        .circle {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            z-index: 1;
+            animation: moveCircles 20s infinite alternate;
+        }
+
+        .circle1 {
+            width: 350px;
+            height: 350px;
+            top: -100px;
+            right: -100px;
+            background: linear-gradient(135deg, #00d2ff, #3a7bd5);
+            opacity: 0.5;
+        }
+
+        .circle2 {
+            width: 450px;
+            height: 450px;
+            bottom: -150px;
+            left: -100px;
+            background: linear-gradient(135deg, #ff00cc, #333399);
+            opacity: 0.4;
+            animation-duration: 25s;
+        }
+
+        @keyframes moveCircles {
+            0% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(-50px, 50px) scale(1.1); }
+            100% { transform: translate(30px, -30px) scale(0.9); }
+        }
+
+        /* تنسيق العناوين (Labels) */
+        label {
+            display: block;
+            margin-bottom: 10px;
+            font-size: 15px;
+            color: rgba(255, 255, 255, 0.9);
+            font-weight: 600;
+        }
+
+        /* رسائل التنبيه (Flash Messages) إن وجدت */
+        .flashes {
+            list-style-type: none;
+            margin-bottom: 20px;
+            padding: 0;
+        }
+        .flashes li {
+            padding: 12px;
+            border-radius: 10px;
+            background: rgba(255, 75, 75, 0.2);
+            color: #ffcccc;
+            border: 1px solid rgba(255, 75, 75, 0.3);
+            text-align: center;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        /* تنسيق رابط إنشاء الحساب */
+        .signup-link {
+            text-align: center;
+            margin-top: 25px;
+            font-size: 15px;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .signup-link a {
+            color: #00d2ff;
+            text-decoration: none;
+            font-weight: 700;
+            transition: all 0.3s ease;
+        }
+
+        .signup-link a:hover {
+            color: #fff;
+            text-shadow: 0 0 10px rgba(0, 210, 255, 0.8);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- مؤثرات الإضاءة في الخلفية -->
+    <div class="circle circle1"></div>
+    <div class="circle circle2"></div>
+
+    <div class="container">
+        <h2>تسجيل الدخول</h2>
+        <form method="POST" action="">
+            <!-- حماية النموذج من ثغرات CSRF -->
+            {{ form.hidden_tag() }}
+            
+            <!-- عرض رسائل النظام إن وجدت -->
+            {% with messages = get_flashed_messages() %}
+              {% if messages %}
+                <ul class="flashes">
+                {% for message in messages %}
+                  <li>{{ message }}</li>
+                {% endfor %}
+                </ul>
+              {% endif %}
+            {% endwith %}
+
+            <div class="form-group">
+                <label for="EmailUser">البريد الإلكتروني</label>
+                {{ form.EmailUser(placeholder="أدخل بريدك الإلكتروني هنا", id="EmailUser") }}
+
+                {% if form.EmailUser.errors %}
+                    {% for error in form.EmailUser.errors %}
+                        <div class="error" style="color: #ffb3b3; font-size: 13px; margin-top: 5px;">
+                            {{ error }}
+                        </div>
+                    {% endfor %}
+                {% endif %}
+            </div>
+            
+            <div class="form-group">
+                <label for="PasswordUser">كلمة المرور</label>
+                {{ form.PasswordUser(placeholder="أدخل كلمة المرور هنا", id="PasswordUser") }}
+            </div>
+
+            <div class="form-group" style="display: flex; align-items: center; gap: 10px;">
+                {{ form.RememberMe(id="RememberMe", style="width: 18px; height: 18px; accent-color: #00d2ff; cursor: pointer;") }}
+                <label for="RememberMe" style="margin-bottom: 0; cursor: pointer; font-size: 15px; font-weight: 600;">تذكرني</label>
+            </div>
+            
+            <div class="form-group">
+                {{ form.Submit(value="دخول") }}
+            </div>
+
+        </form>
+        </form>
+        <div class="links-container" style="display: flex; flex-direction: column; gap: 10px; margin-top: 25px;">
+            <p class="signup-link" style="margin-top: 0;">لا تمتلك حسابا؟ <a href="{{ url_for('user.sign')}}">سجل الآن</a></p>
+            <p class="signup-link" style="margin-top: 0;">هل نسيت كلمة المرور؟ <a href="{{ url_for('user.forget_password') }}">اضغط هنا</a></p>
+        </div>
+    </div>
+
+</body>
+</html>
